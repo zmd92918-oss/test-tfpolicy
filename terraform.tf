@@ -1,0 +1,21 @@
+terraform {
+  required_providers {
+    aws = {
+      source  = "hashicorp/aws"
+      version = "6.14.0"
+    }
+  }
+
+  required_version = ">= 1.2"
+}
+
+terraform { 
+  cloud { 
+    
+    organization = "mengdanzhao-org" 
+
+    workspaces { 
+      name = "cli_workspace" 
+    } 
+  } 
+}
