@@ -1,0 +1,11 @@
+resource_policy "aws_instance" "allowed_instance_type" {
+  locals {
+    allowed_types = ["t3.micro", "t3.small"]
+    is_allowed    = core::contains(local.allowed_types, attrs.instance_type)
+  }
+
+  enforce {
+    condition     = local.is_allowed
+    error_message = "インスタンスタイプ '${attrs.instance_type}' は許可されていません。使用可能なタイプ: ${core::join("、", local.allowed_types)}"
+  }
+}
